@@ -1,0 +1,24 @@
+! 예제 설정 (Packet Tracer 검증 전)
+enable
+configure terminal
+hostname SW3
+vlan 10
+ name DEV
+vlan 20
+ name OFFICE
+vlan 30
+ name SERVER
+vlan 99
+ name MGMT
+interface range fa0/1 - 10
+ switchport mode access
+ switchport access vlan 30
+interface fa0/24
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,99
+interface vlan 99
+ ip address 192.168.99.13 255.255.255.0
+ no shutdown
+ip default-gateway 192.168.99.1
+end
+copy running-config startup-config
